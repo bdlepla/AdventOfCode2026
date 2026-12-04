@@ -19,3 +19,5 @@ fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteA
  * The cleaner shorthand for printing output.
  */
 fun Any?.println() = println(this)
+fun List<String>.toInts() = this.map{it.toInt()}
+fun Iterable<Int>.product() = this.fold(1){r,i -> r * i}
