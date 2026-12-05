@@ -21,3 +21,21 @@ fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteA
 fun Any?.println() = println(this)
 fun List<String>.toInts() = this.map{it.toInt()}
 fun Iterable<Int>.product() = this.fold(1){r,i -> r * i}
+
+// return the index of the element that evaluates to the max value
+fun <T, R : Comparable<R>> Iterable<T>.indexOfMax(selector: (T) -> R): Int {
+    val iterator = iterator()
+    if (!iterator.hasNext()) throw NoSuchElementException()
+    var maxIdx = 0
+    var curIdx = 0
+    var maxValue = selector(iterator.next())
+    while (iterator.hasNext()) {
+        curIdx++
+        val v = selector(iterator.next())
+        if (maxValue < v) {
+            maxValue = v
+            maxIdx = curIdx
+        }
+    }
+    return maxIdx
+}
