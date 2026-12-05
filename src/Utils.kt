@@ -39,3 +39,18 @@ fun <T, R : Comparable<R>> Iterable<T>.indexOfMax(selector: (T) -> R): Int {
     }
     return maxIdx
 }
+
+// give me all pairs (unordered) of elements
+// if a,b,c return (a,b), (a,c), (b,c)
+// note (b,a), (c,a) and (c,b) are not returned
+fun <T> List<T>.pairs():List<Pair<T, T>> {
+    val input = this
+    return buildList {
+        for (idx in input.indices) {
+            val first = input[idx]
+            for (second in input.drop(idx+1)) {
+                add(first to second)
+            }
+        }
+    }
+}
