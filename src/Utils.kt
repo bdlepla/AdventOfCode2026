@@ -54,3 +54,29 @@ fun <T> List<T>.pairs():List<Pair<T, T>> {
         }
     }
 }
+
+fun <T> List<T>.getPermutationsWithReplacementUpToX(x: Int): List<List<T>> {
+    val elements = this
+    val results = mutableListOf<List<T>>()
+    if (elements.isEmpty() || x <= 0) return results
+
+    // Optional: use elements.distinct() if your input list itself might contain duplicates
+    // (e.g., listOf("A", "A", "B")) and you want to avoid duplicate outputs.
+    val currentPath = mutableListOf<T>()
+
+    fun backtrack() {
+        if (currentPath.isNotEmpty()) {
+            results.add(currentPath.toList())
+        }
+        if (currentPath.size == x) return
+
+        for (element in elements) {
+            currentPath.add(element)
+            backtrack()
+            currentPath.removeAt(currentPath.lastIndex) // Backtrack
+        }
+    }
+
+    backtrack()
+    return results
+}
